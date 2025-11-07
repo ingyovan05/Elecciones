@@ -1,0 +1,11 @@
+﻿<mat-toolbar color="primary">
+  <span>ELECCIONES 2026</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/">Dashboard</a>
+  <a mat-button routerLink="/personas">Personas</a>
+</mat-toolbar>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
+

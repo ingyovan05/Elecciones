@@ -1,0 +1,56 @@
+﻿@use "@angular/material" as mat;
+
+@include mat.core();
+
+// Paletas base (API M2 estable)
+$primary: mat.define-palette(mat.$green-palette);
+$accent: mat.define-palette(mat.$blue-palette, A200, A100, A400);
+$warn: mat.define-palette(mat.$red-palette);
+
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Roboto, sans-serif'
+  ),
+  density: 0
+));
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Roboto, sans-serif'
+  ),
+  density: 0
+));
+
+/* Tipografía del sistema */
+:root {
+  @include mat.typography-hierarchy($light-theme);
+}
+
+/* Tema claro por defecto */
+:root,
+[data-theme='light'] {
+  @include mat.all-component-themes($light-theme);
+}
+
+/* Tema oscuro */
+[data-theme='dark'] {
+  @include mat.all-component-themes($dark-theme);
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.container { padding: 16px; }
+.spacer { flex: 1 1 auto; }

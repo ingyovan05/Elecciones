@@ -1,0 +1,96 @@
+﻿<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+  <h2 style="margin:0;">{{ id ? 'Editar' : 'Nuevo' }} registro</h2>
+  <button mat-button type="button" (click)="volver()">Volver</button>
+</div>
+
+<form (ngSubmit)="submit()" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:16px;">
+  <mat-form-field appearance="outline">
+    <mat-label>Cédula</mat-label>
+    <input matInput [(ngModel)]="dto.cedula" name="cedula" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Primer nombre</mat-label>
+    <input matInput [(ngModel)]="dto.primerNombre" name="primerNombre" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Segundo nombre</mat-label>
+    <input matInput [(ngModel)]="dto.segundoNombre" name="segundoNombre" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Primer apellido</mat-label>
+    <input matInput [(ngModel)]="dto.primerApellido" name="primerApellido" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Segundo apellido</mat-label>
+    <input matInput [(ngModel)]="dto.segundoApellido" name="segundoApellido" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Género</mat-label>
+    <mat-select [(ngModel)]="dto.genero" name="genero" required>
+      <mat-option value="M">Masculino</mat-option>
+      <mat-option value="F">Femenino</mat-option>
+      <mat-option value="O">Otro</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Fecha de nacimiento</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="dto.fechaNacimiento" name="fechaNacimiento" required />
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Departamento</mat-label>
+    <mat-select [(ngModel)]="dto.departamentoId" name="departamentoId" (selectionChange)="onDeptoChange()" required>
+      <mat-option *ngFor="let d of departamentos" [value]="d.id">{{d.nombre}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Municipio</mat-label>
+    <mat-select [(ngModel)]="dto.municipioId" name="municipioId" required>
+      <mat-option *ngFor="let m of municipios" [value]="m.id">{{m.nombre}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Celular</mat-label>
+    <input matInput [(ngModel)]="dto.celular" name="celular" />
+  </mat-form-field>
+
+  <div style="display:flex; align-items:center; gap:8px;">
+    <mat-checkbox [(ngModel)]="dto.autorizaTratamiento" name="autorizaTratamiento">Autoriza tratamiento de datos</mat-checkbox>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Piensa votar</mat-label>
+    <mat-select [(ngModel)]="dto.piensaVotar" name="piensaVotar">
+      <mat-option [value]="undefined">-</mat-option>
+      <mat-option [value]="true">Sí</mat-option>
+      <mat-option [value]="false">No</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Corriente política</mat-label>
+    <mat-select [(ngModel)]="dto.corrientePoliticaId" name="corrientePoliticaId">
+      <mat-option [value]="undefined">-</mat-option>
+      <mat-option *ngFor="let c of corrientes" [value]="c.id">{{c.nombre}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div style="grid-column: 1 / -1; display:flex; gap:8px; align-items:center;">
+    <button mat-raised-button color="primary" type="submit">
+      <span class="material-icons" style="vertical-align:middle;margin-right:4px;">save</span>
+      Guardar
+    </button>
+    <a mat-button routerLink="/personas">Cancelar</a>
+  </div>
+</form>
+

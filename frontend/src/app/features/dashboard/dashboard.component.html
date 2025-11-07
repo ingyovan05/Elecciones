@@ -1,0 +1,36 @@
+﻿<h2>Resumen</h2>
+
+<section style="display:grid; gap:16px;">
+  <div>
+    <h3>Por departamento</h3>
+    <ul>
+      <li *ngFor="let r of deps">{{r.nombre}}: {{r.total}}</li>
+      <li *ngIf="!deps.length">Sin datos</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Por municipio</h3>
+    <ul>
+      <li *ngFor="let r of munis">{{r.departamento}} / {{r.municipio}}: {{r.total}}</li>
+      <li *ngIf="!munis.length">Sin datos</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Por corriente</h3>
+    <ul>
+      <li *ngFor="let r of corrs">{{r.corriente}}: {{r.total}}</li>
+      <li *ngIf="!corrs.length">Sin datos</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Por género</h3>
+    <ul>
+      <li *ngFor="let r of gens">{{ r.genero | generoLabel }}: {{r.total}}</li>
+      <li *ngIf="!gens.length">Sin datos</li>
+    </ul>
+  </div>
+</section>
+
